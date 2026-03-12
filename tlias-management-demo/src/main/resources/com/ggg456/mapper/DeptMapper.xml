@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ggg456.mapper.DeptMapper">
+    <insert id="insert2">
+        INSERT INTO dept(name,create_time,update_time)
+        VALUES(
+                  #{name},
+                  #{createTime, typeHandler=org.apache.ibatis.type.LocalDateTimeTypeHandler},
+                  #{updateTime, typeHandler=org.apache.ibatis.type.LocalDateTimeTypeHandler}
+              )
+    </insert>
+    <select id="findAll2" resultType="com.ggg456.pojo.Dept">
+        SELECT id ,name,create_time,update_time FROM dept order by update_time desc
+        #注意resources下创建的目录名一定要和接口所在包名一致com/ggg456/mapper,否则会找不到sql语句,报错Invalid bound statement (not found):
+        #本文件开头不允许有空格存在
+    </select>
+
+    <delete id="deleteById2">
+            DELETE FROM dept WHERE id=#{id}
+    </delete>
+
+
+</mapper>

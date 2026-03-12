@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: tlias-management-demo
+  datasource:
+    url: jdbc:mysql://localhost:3306/tlias
+    username: root
+    password: 20050715.gao
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+
+  #MyBatis日志配置
+logging:
+  level:
+    com.ggg456.mapper: debug  # 修改这里，指向你的mapper包
+    org.springframework.web: debug
+    com.ggg456.filter: debug   # 添加 Filter 日志配置
+    com.ggg456.interceptor: debug  # 添加 Interceptor 日志配置
+
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true #开启驼峰命名
+
+#阿里云OSS配置
+aliyun:
+  oss:
+    endpoint: oss-cn-beijing.aliyuncs.com
+    bucketName: javaweb-gsj
+    region: cn-beijing
+
